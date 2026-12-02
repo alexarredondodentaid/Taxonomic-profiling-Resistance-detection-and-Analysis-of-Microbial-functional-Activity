@@ -43,13 +43,13 @@ Per marxar dels ambients només cal escriure:
 conda deactivate
 ```
 
-Un cop en l'ambient de cutadapt de conda, utilitzem el següent codi per tallar les regions que no ens interessen. L'argument cores=0 indica que utilitzi tota la cpu disponible. En cas de no voler-ho, modular el valor d'acord amb les cpu's disponibles. Per retallar bases de l'extrem 3', cal posar el valor de bases en negatiu. Per exemple, si d'un fragment de 300 pb volem tallar a partir de la 270, caldrà posar -30. Cal tenir en compte la llargada dels fragments quan fem talls successius, no utilitzar el tamany original per fer els càlculs. 
+Un cop en l'ambient de cutadapt de conda, utilitzem el següent codi per tallar les regions que no ens interessen. L'argument cores=0 indica que utilitzi tota la cpu disponible. En cas de no voler-ho, modular el valor d'acord amb les cpu's disponibles. Per retallar bases de l'extrem 3', cal posar el valor de bases en negatiu. Per exemple, si d'un fragment de 300 pb volem tallar a partir de la 270, caldrà posar -30. Cal tenir en compte la llargada dels fragments quan fem talls successius, no utilitzar el tamany original per fer els càlculs. També es pot tallar per qualitat amb l'argument -q 30, que eliminarà la part del read que no passi el valor q. 
 
 ```
 cutadapt -u NUMERO_DE_BASES -o NOM_ARXIU_OUTPUT.fastq.gz NOM_ARXIU_INPUT.fastq.gz --cores=0
 ```
 
-Si treballem amb un alt número de mostres potser ens convé utilitzar un script en shell. Per exemple, aquest script ens permetria aplicar l'ordre de cutadapt a tots els arxius amb extensió .fastq.gz presents en la carpeta on s'executi l'script. En aquest cas es va optar per tallar 15 nucleòtids de l'extrem 5' i res de l'extrem 3'. També es pot tallar per qualitat amb l'argument -q 30, que eliminarà la part del read que no passi el valor q. 
+Si treballem amb un alt número de mostres potser ens convé utilitzar un script en shell. Per exemple, aquest script ens permetria aplicar l'ordre de cutadapt a tots els arxius amb extensió .fastq.gz presents en la carpeta on s'executi l'script. En aquest cas es va optar per tallar 15 nucleòtids de l'extrem 5' i res de l'extrem 3'. 
 
 ```
 var="trimmed"
