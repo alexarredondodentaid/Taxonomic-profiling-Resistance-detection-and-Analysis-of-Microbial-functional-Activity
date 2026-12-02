@@ -57,7 +57,7 @@ for file in *.fastq.gz; do
     cutadapt -u 15 -o $var$file $file --cores=0
 done 
 ```
-
+És important donar permisos d'execució amb chmod +x a l'script, o no s'executarà. 
 Per executar l'script només cal estar en la carpeta on estaran els arxius, tenir l'ambient de conda activat i escriure:
 
 ```
