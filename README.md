@@ -49,7 +49,7 @@ Un cop en l'ambient de cutadapt de conda, utilitzem el següent codi per tallar 
 cutadapt -u NUMERO_DE_BASES -o NOM_ARXIU_OUTPUT.fastq.gz NOM_ARXIU_INPUT.fastq.gz --cores=0
 ```
 
-Si treballem amb un alt número de mostres potser ens convé utilitzar un script en shell. Per exemple, aquest script ens permetria aplicar l'ordre de cutadapt a tots els arxius amb extensió .fastq.gz presents en la carpeta on s'executi l'script. En aquest cas es va optar per tallar 15 nucleòtids de l'extrem 5' i res de l'extrem 3'.
+Si treballem amb un alt número de mostres potser ens convé utilitzar un script en shell. Per exemple, aquest script ens permetria aplicar l'ordre de cutadapt a tots els arxius amb extensió .fastq.gz presents en la carpeta on s'executi l'script. En aquest cas es va optar per tallar 15 nucleòtids de l'extrem 5' i res de l'extrem 3'. També es pot tallar per qualitat amb l'argument -q 30, que eliminarà la part del read que no passi el valor q. 
 
 ```
 var="trimmed"
